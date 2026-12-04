@@ -16,7 +16,20 @@ This repository serves as a long-term learning and reference space.
 - **Learning Resources:** Collect useful documentation, tutorials, articles, and other references.
 - **Continuous Progress:** Track learning milestones, revisit concepts, and improve existing knowledge.
 
-## 🗂️ Organization
+## 🗂️ Quick Navigation
+
+| Area | What it covers |
+|---|---|
+| [App Dev](./App%20Dev/) | Application development |
+| [Docker](./Docker/) | Containerization and Docker workflows |
+| [GSoC](./GSoC/) | Google Summer of Code preparation |
+| [Git & GitHub](./Git%20%26%20GitHub/) | Version control and collaboration |
+| [Machine Learning](./Machine%20Learning/) | Machine learning concepts and practice |
+| [Model Context Protocol (MCP)](./Model%20Context%20Protocol(MCP)/) | MCP concepts and implementation |
+| [NLP](./NLP/) | Natural Language Processing |
+| [Open Source](./Open%20Source/) | Open-source learning and contributions |
+
+## 📁 Organization
 
 The repository is organized into separate directories based on technologies, domains, and learning tracks.
 
