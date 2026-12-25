@@ -1,0 +1,47 @@
+# Engineering lessons
+
+## Scientific correctness
+
+- Full-precision values should drive selection decisions; round only where reporting requires it. #722 demonstrated a real ordering change despite equal displayed recall.
+- Calibration artifacts must be internally consistent; tied maximum probabilities can admit multiple legitimate saved predictions (#736).
+- Validate requested experimental conditions before expensive processing. A successful exit and written files alone do not guarantee that the intended experiment ran (#914).
+- Aggregate accuracy can improve while an individual class loses recall. Report secondary class-level evidence while respecting the primary evaluation protocol (#751).
+
+## Testing and review
+
+- Build a minimal synthetic fixture and reproduce the failure before implementing the fix.
+- In Pydantic tests, assert structured error location and type when those form the validation contract. Avoid fragile message text unless the message is the intended user-facing behavior.
+- Use one invalid field per parameterized test; add descriptive `ids=` for readable failures. Adopted in #951 after review of #891.
+- Mutation checks verify a test detects removal of the intended guard. Revert experimental mutations before committing.
+- Test positive behavior and edge cases alongside rejection behavior. Include an end-to-end regression where partial or misleading output is a concern.
+- Keep code synchronized when tools and scripts duplicate logic; retain explanatory cross-reference comments.
+
+## Local development checklist
+
+Windows / Python 3.12 / uv. Start from a clean, synchronized branch and keep PR scope minimal.
+
+```powershell
+git status --short
+git switch main
+git fetch upstream
+git merge --ff-only upstream/main
+# Create the issue-specific branch and implement the agreed change.
+uv run pytest -q
+uv run ruff check .
+git diff --check
+# Stage only intended files, then check the staged diff.
+git diff --cached --check
+git diff --cached --stat
+```
+
+When review or formatting requires it, run targeted Ruff whitespace rules on changed files (`E302,W291,W292,W293` with `--preview`). Inspect staged diff before committing. The contributor used this extra check after review of #778 and corrected trailing spaces/newline issues in #891/#951.
+
+## Handling unrelated failures
+
+- #778: disclosed Windows CRLF/LF sandbox failures in the initial full run.
+- #891: reproduced the Windows path-separator assertion on main, reported it in the PR and left unrelated code unchanged. Maintainer linked #849 and #888.
+- #951: full local suite passed after upstream synchronization; report warnings and skips accurately, alongside CI rather than conflating environments.
+
+## Collaboration
+
+Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.
