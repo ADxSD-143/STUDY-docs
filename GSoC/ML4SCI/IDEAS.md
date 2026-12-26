@@ -12,6 +12,14 @@ Keep proposed research separate from committed work. These are notes for further
 - **Community alignment:** [Maintainer confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-7999667199).
 - **Status:** Design input accepted as a secondary measure; no assignment or implementation. M6 waits for the earlier milestones and measured-run prerequisites.
 
+### Timing-wrapper capability preservation and budget accounting (M6)
+
+- **Finding:** `TimedTraining.train()` in `scripts/compare_planners.py` exposes only three arguments, potentially masking backend support for optional arguments detected through signatures.
+- **Proposal:** Preserve the relevant backend capabilities in the expanded comparison mode. Add offline tests proving supported arguments reach the underlying backend, unsupported arguments are not incorrectly passed, and default comparisons remain unchanged. Exact implementation must follow the eventual M1–5 code.
+- **Evaluation:** Equal runs with matched prefixes first, matched cost second; explicitly record included costs, parameter counts and decision axes. Exclude data growth initially; track simulation time separately if it is introduced later.
+- **Evidence:** [Design comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8071459724) and [maintainer agreement](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8084266996).
+- **Status:** Accepted in working design; offline tests proposed for first M6 PR. [Potential collaboration](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858) with Inkesk-Dozing; not assigned. Wait for prerequisite runs and M1–5.
+
 ## Further investigation candidates
 
 | Direction | Research question | First step / constraint |

@@ -19,6 +19,14 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 
 **2026-12-24:** Acknowledged the response and said I would continue following the earlier milestones. [Follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8040478688). Milestone 6 is not assigned to me; it depends on milestones 1–5 and needs compute/API access.
 
+### M6 protocol follow-up (25–26 December)
+
+- **25 December:** [Second design comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8071459724): reviewed existing timing accounting and noted that `TimedTraining.train()` exposes only dataset, architecture and config. Signature-based backend capability checks could silently lose `deadline` or future `holdout_base` forwarding. Proposed offline coverage, equal-run primary comparison, matched-cost secondary evidence, separate simulation time and paired class-level metrics.
+- **26 December:** [Maintainer's nine-point working protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8084266996): default ReAct, expanded ReAct, widened random and widened tree; equal runs with matched-prefix rule, matched cost secondary, parameter counts per run; primary paired test-accuracy contrast expanded vs default ReAct; five fixed paired seeds if feasible; tag decision axes; optional-argument forwarding regression belongs in first M6 PR; no data growth in first comparison; paired descriptive class evidence and new output files with resummarization. Aatmaj explicitly acknowledged the wrapper finding and noted my offer to help.
+- **26 December:** [My reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8086681761) offered timing-wrapper regression tests and offline comparison validation after prerequisites.
+- **26 December:** [Inkesk-Dozing's reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858) confirmed five paired seeds (0–4) fit their compute budget and proposed that I cover forwarding/offline validation while they run measured GPU/API experiments and generate reports. Final ownership remains for the maintainer to decide when code opens.
+- **Dependencies:** #494 measured run, #425 cluster run, M1–5. No M6 implementation or assignment claimed.
+
 ## Review and assignment feedback
 
 | Date (IST) | Thread | Lesson / outcome |
@@ -31,6 +39,8 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 | 2026-12-24 | [#831 assignment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/831#issuecomment-8025063540) | Test existing limits individually; use error location/type and mutation tests. |
 | 2026-12-24 | [#891 merge](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/891#issuecomment-8042061269) | All mutations caught; use descriptive pytest IDs next time. |
 | 2026-12-25 | [#914 assignment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914#issuecomment-8058049541) | Validate globally before hashing; preserve row filtering and existing output format. Start from latest main because #818 changed adjacent files. |
+
+| 2026-12-26 | [#951 merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8083954863) | All 11 mutants caught; praised early-validation and known-condition/no-match tests. 600 randomized cases and end-to-end checks preserve valid behavior. |
 
 ## Public comment history
 
@@ -57,6 +67,10 @@ Each row links an actual comment by ADxSD-143. Offers do not imply assignment.
 | 2026-12-24 | [#751 comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8040478688) | Suggested paired per-class recall as secondary evidence; later acknowledged maintainer's confirmation. |
 | 2026-12-25 | [#904 comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904#issuecomment-8044019772) | Offered architecture/training validation tests, referencing schema mutation testing and descriptive parameter IDs. |
 | 2026-12-23 | [#778 thank-you](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778#issuecomment-8000934238) | Thanked the maintainer and noted lessons from recall handling. |
+
+| 2026-12-25 | [#751 second design comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8071459724) | Proposed timing-wrapper forwarding, budget accounting and paired descriptive evidence. |
+| 2026-12-26 | [#951 thank-you](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8086559723) | Thanked mentor for independent validation and merge. |
+| 2026-12-26 | [#751 protocol reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8086681761) | Offered offline tests and forwarding validation when prerequisites are ready. |
 
 ## Communication practices
 

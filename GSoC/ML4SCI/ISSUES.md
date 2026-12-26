@@ -1,6 +1,6 @@
 # Issue register
 
-Snapshot: 2026-12-25 IST. Links point to the upstream project.
+Snapshot: 2026-12-26 IST. Links point to the upstream project.
 
 ## Reports I opened
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-25 IST. Links point to the upstream project.
 | --- | --- | --- |
 | [#722](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/722) | Rounded recall can select the wrong weakest supported class. | Closed; implemented in [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778). |
 | [#736](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/736) | Saved predictions can contradict probability rows without invalidating a calibration report. | Closed; implemented by [alanasung](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/801) in [PR #801](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/801). |
-| [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | An unknown saliency condition is silently dropped when another requested name is valid. | Assigned to me; fix submitted in [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951), pending review. |
+| [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | An unknown saliency condition is silently dropped when another requested name is valid. | Closed; implemented in [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951), merged 26 December. |
 
 ### #722 — Weakest-class recall
 
@@ -30,6 +30,7 @@ Snapshot: 2026-12-25 IST. Links point to the upstream project.
 - CPU reproduction with a tiny CNN and synthetic v2 manifest: `nominal,ring_matched` selects six images; `nominal,ring_matchd` succeeded with three and wrote both output artifacts. The report's requested condition metadata and actual per-condition results differed.
 - Proposed validating requested names against the entire manifest before hashing, with a sorted error and manifest path.
 - Maintainer independently reproduced and accepted the scope, including preserving known conditions with no matching selected rows. [Assignment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914#issuecomment-8058049541).
+- Closed on 26 December after #951 merged; [independent maintainer validation](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8083954863) caught all 11 mutants and checked 600 randomized selections.
 
 ## Assigned work
 
@@ -37,7 +38,7 @@ Snapshot: 2026-12-25 IST. Links point to the upstream project.
 | --- | --- | --- | --- |
 | [#722](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/722) | Correctness bug | [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) | Merged |
 | [#831](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/831) | Schema regression tests | [PR #891](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/891) | Merged |
-| [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | CLI / manifest validation | [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951) | Open; CI green |
+| [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | CLI / manifest validation | [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951) | Merged |
 
 #831 originated with a maintainer. It requested direct tests for 13 schema constraints plus unknown-field rejection, accepted boundaries and JSON round-trip. The schema and builder were to stay unchanged. [Assignment and acceptance criteria](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/831#issuecomment-8025063540).
 
@@ -58,6 +59,6 @@ These are public interactions, not claimed implementations. Status is a snapshot
 | [#827](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/827) | Shadow planner guards | Expressed interest. [2026-12-23](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/827#issuecomment-7999583934) | closed; Light172006 |
 | [#829](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/829) | Dataset integrity regression coverage | Requested assignment. [2026-12-23](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/829#issuecomment-7999735013) | closed; rohitrksingh1920 |
 | [#830](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/830) | Local model port validation | Suggested central wrapper validation and rejecting booleans explicitly. [2026-12-23](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/830#issuecomment-7999739530) | closed; SukritiChauhan |
-| [#904](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904) | Architecture/training config regression tests | Requested assignment with prior #831 experience and descriptive test IDs. [2026-12-25](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904#issuecomment-8044019772) | open; varun-aahil |
+| [#904](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904) | Architecture/training config regression tests | Requested assignment with prior #831 experience and descriptive test IDs. [2026-12-25](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904#issuecomment-8044019772) | closed; varun-aahil |
 
 See [community discussions](DISCUSSIONS.md) for the design discussion and maintainer feedback. Follow the project's one-assigned-issue-at-a-time policy and avoid overlapping assigned work.

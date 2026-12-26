@@ -42,6 +42,13 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - #891: reproduced the Windows path-separator assertion on main, reported it in the PR and left unrelated code unchanged. Maintainer linked #849 and #888.
 - #951: full local suite passed after upstream synchronization; report warnings and skips accurately, alongside CI rather than conflating environments.
 
+## Lessons from the 26 December review and design discussion
+
+- A strong regression suite also protects valid behavior: #951's eight cases caught all 11 maintainer mutants while independent randomized and end-to-end checks preserved current outputs for valid selections.
+- Validate inputs before expensive I/O and before producing output artifacts; a monkeypatched hashing function can make ordering guarantees directly testable.
+- Wrappers can hide backend capabilities when callers inspect signatures. Regression tests should establish optional argument forwarding without changing default behavior.
+- Scientific comparisons need a predeclared primary contrast, matched budgets and seeds, explicit cost accounting, and saved evidence that can be regenerated without new training. Separate descriptive metrics from selection criteria.
+
 ## Collaboration
 
 Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.

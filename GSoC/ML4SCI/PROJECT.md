@@ -16,6 +16,8 @@ The project combines AI-assisted scientific workflows with strong gravitational 
 
 The design-first planner proposal #751 aims to expand the planner's ability to change architecture, training schedules and data. The discussed stages cover architecture edits, schedule controls, augmentation/subset policy, simulation/data provider, baselines and diagnostics, and measured comparison. The maintainer stated on 24 December that implementation waits for prerequisite measured runs and that no milestone is assigned yet at that point. Default behavior must remain stable, with new controls opt-in. [Maintainer roadmap discussion](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8025123911).
 
+On 26 December, [the M6 working protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8084266996) was agreed in principle: four arms (default/expanded ReAct, widened random/tree), equal-run primary comparison and matched-cost secondary analysis, paired seeds, explicit decision-axis tags, and new output files with offline resummarization. First comparison excludes data growth. `scripts/compare_planners.py`'s timing wrapper needs optional-argument capability preservation and an offline regression test. #494 and #425 must complete before code opens; M6 follows M1–5. [Potential offline/GPU work split](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858) is proposed, not formally assigned.
+
 Useful reading for continuing research:
 
 - [Experiment planner documentation](https://github.com/ML4SCI/DeepLense-AI-Scientist/blob/main/docs/EXPERIMENT_PLANNER.md)

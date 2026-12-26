@@ -28,7 +28,7 @@ All three submissions target [upstream main](https://github.com/ML4SCI/DeepLense
 
 ## [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951) — Reject unknown manifest conditions
 
-- **Linked issue:** [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) · **Opened:** 2026-12-25 · **Status:** open; CI passed, no maintainer review yet.
+- **Linked issue:** [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) · **Opened:** 2026-12-25 · **Merged:** 2026-12-26 09:25 IST
 - **Branch:** `fix/914-saliency-condition-validation` · **Commit:** `be986fd`
 - **Implementation:** Seven lines in `scripts/run_saliency.py` validate names across the full manifest after group validation, before reading/hashing images. Unknown names appear in sorted order with the manifest path. Existing matching, ordering and default behavior preserved.
 - **Scope:** Two files, 115 insertions (7 production, 108 tests). New checks target `tests/test_saliency.py`.
@@ -54,4 +54,6 @@ Before the fix, the mixed list and script test failed because no exception was r
 | Staged diff whitespace check | Passed |
 
 **CI:** [4,129 passed, 18 skipped, zero failures](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8068440384).  
-**Next:** Wait for the maintainer review and incorporate any requested changes. Do not mark merged until upstream confirms.
+**Independent maintainer verification:** [review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8083954863) — 4 of 8 cases fail on unfixed main, 4 protect existing behavior; 600 randomized group/condition selections (448 preserved, 152 rejected unknowns); four valid script selections preserve JSON except runtime and preserve maps; invalid selection stops before output folder creation. All 11 mutants caught; full suite 4,131 passed, Ruff clean, CI green.
+
+**Merge commit:** [`23cf77b`](https://github.com/ML4SCI/DeepLense-AI-Scientist/commit/23cf77b4df3256ccb13563fb34a4ad412c7a6d54). [Thank-you follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8086559723).
