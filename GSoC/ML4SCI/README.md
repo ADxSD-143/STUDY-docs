@@ -32,6 +32,7 @@ As of the record date, all three personal PRs are merged; [PR #951](https://gith
 | [Ideas and research directions](IDEAS.md) | Proposed evaluation ideas, open questions and future work |
 | [Engineering lessons](LEARNINGS.md) | Testing, debugging, review and reproducibility practices |
 | [Project notes](PROJECT.md) | Technical context, roadmap and relevant documentation |
+| [Git commands](git-commands/README.md) | Everyday contribution workflow, review and recovery cheat sheets |
 
 ## Main milestones
 
