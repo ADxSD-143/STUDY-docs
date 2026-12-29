@@ -1,6 +1,6 @@
 # Pull requests
 
-All three submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main). Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
+All four submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main). Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
 
 ## [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) — Unrounded recall selection
 
@@ -57,3 +57,13 @@ Before the fix, the mixed list and script test failed because no exception was r
 **Independent maintainer verification:** [review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8083954863) — 4 of 8 cases fail on unfixed main, 4 protect existing behavior; 600 randomized group/condition selections (448 preserved, 152 rejected unknowns); four valid script selections preserve JSON except runtime and preserve maps; invalid selection stops before output folder creation. All 11 mutants caught; full suite 4,131 passed, Ruff clean, CI green.
 
 **Merge commit:** [`23cf77b`](https://github.com/ML4SCI/DeepLense-AI-Scientist/commit/23cf77b4df3256ccb13563fb34a4ad412c7a6d54). [Thank-you follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8086559723).
+
+## [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) — Handle experiment loop gap rounding
+
+- **Linked issue:** [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) · **Opened:** 2026-12-29 00:57 IST · **Status:** Open; CI green, awaiting maintainer review.
+- **Branch:** `fix/1057-gap-tolerance` · **Commit:** [`a98c82d`](https://github.com/ADxSD-143/DeepLense-AI-Scientist/commit/a98c82d283dffc614ce84aec446bbfc0db26b296).
+- **Implementation:** Shared inclusive gap predicate in `src/dlens/agents/_experiment_loop.py` with half the last stored decimal (`5e-5`) plus subtraction tolerance (`1e-9`). Stored training metrics, default threshold, messages, collapse and regression vetoes unchanged.
+- **Tests:** Seven cases in `tests/test_experiment_loop.py`: equality in both directions, rounded accuracy, one image above threshold, chance-level validation, and two zero-threshold cases.
+- **Local:** 217 focused tests passed; Ruff and diff checks passed. Full Windows suite: 5,133 passed, 5 failed, 36 skipped, 3 xfailed, 120 subtests passed. Five failures were independently reproduced on clean upstream with the WSL launcher and tracked in [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157).
+- **CI:** [5,143 passed, 0 failed, 34 skipped; lint and install passed](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156#issuecomment-8161863988).
+- **Review:** No merge or maintainer approval of this PR claimed yet.
