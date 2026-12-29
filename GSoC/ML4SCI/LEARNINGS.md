@@ -2,7 +2,7 @@
 
 ## Scientific correctness
 
-- Full-precision values should drive selection decisions; round only where reporting requires it. #722 demonstrated a real ordering change despite equal displayed recall.
+- Full-precision values can matter for selection (#722), but existing serialized contracts may deliberately require rounded metrics (#1057). Preserve established contracts and choose a tolerance matching their precision when the decision rule permits it.
 - Calibration artifacts must be internally consistent; tied maximum probabilities can admit multiple legitimate saved predictions (#736).
 - Validate requested experimental conditions before expensive processing. A successful exit and written files alone do not guarantee that the intended experiment ran (#914).
 - Aggregate accuracy can improve while an individual class loses recall. Report secondary class-level evidence while respecting the primary evaluation protocol (#751).
@@ -48,6 +48,14 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - Validate inputs before expensive I/O and before producing output artifacts; a monkeypatched hashing function can make ordering guarantees directly testable.
 - Wrappers can hide backend capabilities when callers inspect signatures. Regression tests should establish optional argument forwarding without changing default behavior.
 - Scientific comparisons need a predeclared primary contrast, matched budgets and seeds, explicit cost accounting, and saved evidence that can be regenerated without new training. Separate descriptive metrics from selection criteria.
+
+## Lessons from 27–29 December
+
+- Separate rounding at the metric producer from floating-point subtraction at the decision boundary. Test exact equality in both directions, genuine excess, zero limits, and guard precedence (#1057).
+- Bound practical impact before changing a scientific metric contract: mentor independently examined exact-boundary frequency and distance from published results, then chose the narrower fix preserving serialized values.
+- Identical aggregate metrics can hide different error sets. Align sample identities, compare all seed pairs and normalize class-specific error overlap against chance; avoid causal claims from descriptive diagnostics (#958 / #783).
+- When local tests fail, reproduce on clean upstream, isolate the environment variable, compare launchers, and report a separate issue. #1157 distinguished WSL inline execution from Git Bash and LF file execution; explicit LF also prevented a CRLF activation-fixture failure.
+- Report CI and local results separately: #1156 CI passed 5,143 tests despite five reproducible Windows baseline failures locally. Do not alter unrelated production code to make a PR appear green.
 
 ## Collaboration
 
