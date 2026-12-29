@@ -18,7 +18,19 @@ Keep proposed research separate from committed work. These are notes for further
 - **Proposal:** Preserve the relevant backend capabilities in the expanded comparison mode. Add offline tests proving supported arguments reach the underlying backend, unsupported arguments are not incorrectly passed, and default comparisons remain unchanged. Exact implementation must follow the eventual M1–5 code.
 - **Evaluation:** Equal runs with matched prefixes first, matched cost second; explicitly record included costs, parameter counts and decision axes. Exclude data growth initially; track simulation time separately if it is introduced later.
 - **Evidence:** [Design comment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8071459724) and [maintainer agreement](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8084266996).
-- **Status:** Accepted in working design; offline tests proposed for first M6 PR. [Potential collaboration](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858) with Inkesk-Dozing; not assigned. Wait for prerequisite runs and M1–5.
+- **Status:** Accepted in working design; offline tests proposed for first M6 PR. [Potential collaboration](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858) with Inkesk-Dozing; [Aatmaj reserved the forwarding test for me on 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8101598350). Wait for prerequisite runs and M1–5 before implementation.
+
+### Sample-level error overlap in independently trained checkpoints (#958 → #783)
+
+- **Question:** Do similar aggregate accuracies reflect difficulty on the same validation images, or different error sets?
+- **Evidence:** Seed-1 checkpoints get 2,335 and 2,342 of 3,600 shared validation samples correct. [Original discussion](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8125210267).
+- **Exploratory design:** Align per-sample predictions by stable identifiers and verify labels/manifests; compare all within-set and cross-set seed pairs; report per-class error-set overlap, conditional recovery, and expected overlap under independent errors. For a class of size N with a and b errors, chance expected intersection is a*b/N; departures are descriptive, not causal evidence of BatchNorm effects.
+- **Community alignment:** [Aatmaj supported the diagnostic](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804), requested all seed pairs and per-class chance baselines, and suggested #783. [Prediction artifacts are available](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8148522091).
+- **Status:** Exploratory idea; no #783 implementation or assignment claimed. Coordinate with ThatKJ and wait for prerequisites; distinguish hypotheses from computed results.
+
+### Matched-prefix held-out evaluation (M6, community proposal)
+
+[Accepted secondary view](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8158142507): select checkpoints using validation only within the shorter paired run prefix and evaluate those checkpoints on held-out test data. Predeclare the rule before measured runs; the primary comparison remains final validation-selected models within equal maximum-run budgets. This proposal came from another contributor.
 
 ## Further investigation candidates
 
