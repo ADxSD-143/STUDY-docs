@@ -26,11 +26,17 @@ Keep proposed research separate from committed work. These are notes for further
 - **Evidence:** Seed-1 checkpoints get 2,335 and 2,342 of 3,600 shared validation samples correct. [Original discussion](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8125210267).
 - **Exploratory design:** Align per-sample predictions by stable identifiers and verify labels/manifests; compare all within-set and cross-set seed pairs; report per-class error-set overlap, conditional recovery, and expected overlap under independent errors. For a class of size N with a and b errors, chance expected intersection is a*b/N; departures are descriptive, not causal evidence of BatchNorm effects.
 - **Community alignment:** [Aatmaj supported the diagnostic](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804), requested all seed pairs and per-class chance baselines, and suggested #783. [Prediction artifacts are available](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8148522091).
-- **Status:** Exploratory idea; no #783 implementation or assignment claimed. Coordinate with ThatKJ and wait for prerequisites; distinguish hypotheses from computed results.
+- **Status:** Exploratory; [standalone script scope agreed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) on 29 December, with 45 pairs, per-class chance and predeclared statistic. [ThatKJ's final protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224298660) confirms separate PR and shared results page. #1157 is now closed; post short overlap plan before implementation. No computed result claimed.
 
 ### Matched-prefix held-out evaluation (M6, community proposal)
 
 [Accepted secondary view](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8158142507): select checkpoints using validation only within the shorter paired run prefix and evaluate those checkpoints on held-out test data. Predeclare the rule before measured runs; the primary comparison remains final validation-selected models within equal maximum-run budgets. This proposal came from another contributor.
+
+### Cumulative validation improvement versus early stopping (#1164)
+
+- A small gap need not imply adequate learning. Default min_val_delta=0.005 means 0.700 → 0.703 → 0.706 can reset patience only at the second increase; a one-round rule could stop earlier.
+- Proposed counts: where a candidate policy would stop and when a following round actually resets patience. [Accepted by Aatmaj](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8192486994).
+- [Updated protocol guidance](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8224342476): offline replay of stopping rules on shared full trajectories per seed, no new rule changes before measurement and predeclared primary metric. Design discussion only.
 
 ## Further investigation candidates
 
