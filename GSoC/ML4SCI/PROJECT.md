@@ -23,6 +23,10 @@ On 26 December, [the M6 working protocol](https://github.com/ML4SCI/DeepLense-AI
 
 Model I checkpoint diagnostics: [PR #958](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804) connects the proposed sample-level overlap analysis to #783, using paired per-sample probabilities from the [checkpoint release](https://github.com/WadekarPrashant/DeepLense-AI-Scientist/releases/tag/model1-measured-run-checkpoints-v1). This is exploratory, not a completed experiment.
 
+On 29 December [Aatmaj approved a standalone 45-pair overlap script](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580), with tests for image alignment and per-class chance overlap. The [30 December primary protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224298660) identifies ThatKJ as owner of the BatchNorm study; my separate diagnostic is a small PR after protocol confirmation. #958 supplies the frozen ORIG baseline.
+
+The convergence design discussion [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) distinguishes numerical correctness (#1057, resolved) from a scientific choice of stopping policy. The proposed patience-restoration counts were accepted; evidence comes from predeclared offline replay of rules on shared trajectories before changing defaults.
+
 Useful reading for continuing research:
 
 - [Experiment planner documentation](https://github.com/ML4SCI/DeepLense-AI-Scientist/blob/main/docs/EXPERIMENT_PLANNER.md)
