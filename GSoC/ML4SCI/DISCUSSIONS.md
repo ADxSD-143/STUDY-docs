@@ -41,6 +41,18 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 - [28 December artifact release](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8148522091): WadekarPrashant shared ten validation probability files and checksums via the [checkpoint release](https://github.com/WadekarPrashant/DeepLense-AI-Scientist/releases/tag/model1-measured-run-checkpoints-v1).
 - [29 December follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8162095753): thanked the contributor and offered to examine artifacts and bring the methodology to #783. No completed analysis or assignment claimed.
 
+### Scope agreed for #783 (29–30 December)
+
+- [My coordination question, 29 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8184721845): suggested a reusable standalone overlap script.
+- [Aatmaj's scope](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580): use 45 pairs (20 within-set, 20 cross-set different-seed, 5 matched-seed), per-class chance intersection, identical ordered image checks and predeclared comparison statistic; separate small PR using Refs #783 after #1157; report alongside primary results without choosing a recipe.
+- [30 December protocol confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224111643) and [ThatKJ's final protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224298660): #731 complete; ThatKJ owns primary BatchNorm study, overlap remains separate and contributes to the same results page. No completed overlap analysis or code claimed.
+
+## Underfitting and stopping-rule design — #1164
+
+- [My observation, 29 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110): 0.700 → 0.703 → 0.706 illustrates cumulative improvement crossing min_val_delta only in the later round. Count hypothetical one-round stops and how many later reset patience.
+- [Aatmaj verified and accepted the counts](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8192486994); [reporter agreed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8193518910), and [my follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8194166111) stressed measurement before conclusions.
+- [30 December update](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8224342476): use one long run per seed with small-gap stop disabled, retain checkpoints and replay stopping policies offline; new measured-run evidence from #494 / #1242. The counts remain in scope; no implementation assignment or default behavior change.
+
 ## Review and assignment feedback
 
 | Date (IST) | Thread | Lesson / outcome |
@@ -56,6 +68,9 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 | 2026-12-26 | [#951 merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951#issuecomment-8083954863) | All 11 mutants caught; praised early-validation and known-condition/no-match tests. 600 randomized cases and end-to-end checks preserve valid behavior. |
 | 2026-12-28 | [#1057 assignment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057#issuecomment-8137336165) | Independently reproduced all three numerical cases; scoped a minimal tolerance-only fix preserving serialized metrics. |
 | 2026-12-28 | [#1057 acknowledgment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057#issuecomment-8139419895) | Accepted scope and downstream compatibility rationale. |
+| 2026-12-29 | [#1156 merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156#issuecomment-8192084562) | Numerical boundary and saved-result stability verified; mutations caught. |
+| 2026-12-29 | [#1157 assignment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157#issuecomment-8192351827) | Independent launcher stand-in reproduced failure; test-only fix approved. |
+| 2026-12-30 | [#1233 merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233#issuecomment-8224016799) | Three-environment testing praised; all 74 passed under normal Bash and stand-in. |
 
 ## Public comment history
 
@@ -92,6 +107,10 @@ Each row links an actual comment by ADxSD-143. Offers do not imply assignment.
 | 2026-12-28 | [#1057 acknowledgment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057#issuecomment-8139419895) | Accepted mentor's narrowed scope. |
 | 2026-12-28 | [#958 follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8143858966) | Acknowledged chance-overlap suggestion. |
 | 2026-12-29 | [#958 artifact follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8162095753) | Thanked contributor for prediction files. |
+| 2026-12-29 | [#783 coordination](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8184721845) | Proposed standalone analysis script. |
+| 2026-12-29 | [#1164 observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) | Proposed measuring premature stops and later patience resets. |
+| 2026-12-29 | [#1157 reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157#issuecomment-8192824162) | Accepted scope and planned three-environment tests. |
+| 2026-12-29 | [#1164 follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8194166111) | Thanked mentor and reporter; emphasized evidence before changes. |
 
 ## Communication practices
 
