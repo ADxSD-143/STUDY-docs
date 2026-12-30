@@ -57,6 +57,13 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - When local tests fail, reproduce on clean upstream, isolate the environment variable, compare launchers, and report a separate issue. #1157 distinguished WSL inline execution from Git Bash and LF file execution; explicit LF also prevented a CRLF activation-fixture failure.
 - Report CI and local results separately: #1156 CI passed 5,143 tests despite five reproducible Windows baseline failures locally. Do not alter unrelated production code to make a PR appear green.
 
+## Lessons from the 29–30 December reviews
+
+- A tolerance must catch the intended equality cases without admitting genuine excess. Independent correct-count sweeps and deliberately wrong mutations validate both sides; check previously published decisions for unintended changes (#1156).
+- Portable test execution can differ from shell source semantics. Compare launchers using a tiny reproducer, execute actual script files with LF, and test that existing assertions still catch production regressions (#1233).
+- Patience counters with a minimum improvement threshold can conceal cumulative gains; evaluate stopping policies on identical saved training trajectories, not separate noisy runs (#1164).
+- For a research diagnostic, agree the sample alignment, pair groups, chance baseline and comparison statistic before computing results; exploratory evidence must not select the primary recipe (#783).
+
 ## Collaboration
 
 Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.
