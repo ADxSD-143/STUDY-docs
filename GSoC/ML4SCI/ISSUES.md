@@ -1,6 +1,6 @@
 # Issue register
 
-Snapshot: 2026-12-29 IST. Links point to the upstream project.
+Snapshot: 2026-12-30 IST. Links point to the upstream project.
 
 ## Reports I opened
 
@@ -9,8 +9,8 @@ Snapshot: 2026-12-29 IST. Links point to the upstream project.
 | [#722](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/722) | Rounded recall can select the wrong weakest supported class. | Closed; implemented in [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778). |
 | [#736](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/736) | Saved predictions can contradict probability rows without invalidating a calibration report. | Closed; implemented by [alanasung](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/801) in [PR #801](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/801). |
 | [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | An unknown saliency condition is silently dropped when another requested name is valid. | Closed; implemented in [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951), merged 26 December. |
-| [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) | Experiment loop misclassifies the inclusive 6% gap boundary due to rounding and floating-point subtraction. | Open; assigned to me; [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) awaiting review, CI green. |
-| [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) | Five Slurm test failures when Windows selects the WSL Bash launcher. | Open; reported 29 December IST, requested assignment after #1057 closes. |
+| [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) | Experiment loop misclassifies the inclusive 6% gap boundary due to rounding and floating-point subtraction. | Closed 29 December; [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) merged. |
+| [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) | Five Slurm test failures when Windows selects the WSL Bash launcher. | Closed 30 December; assigned 29 December and fixed in [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233). |
 
 ### #722 — Weakest-class recall
 
@@ -45,7 +45,7 @@ Snapshot: 2026-12-29 IST. Links point to the upstream project.
 - Discovered during #1057 full-suite testing; reproduced the five failures on clean upstream `31b8abb`. The same cases pass with Git Bash.
 - Isolated the discrepancy to inline multiline script execution via the WSL launcher; file execution with explicit LF line endings resolves those five failures and two additional CRLF fixture cases.
 - Temporary test-only change: 74/74 Slurm tests passed under the WSL launcher; Linux Bash also passed 74/74 before and after. No production renderer change or cluster failure claimed.
-- Reported separately and requested assignment only after #1057 closes; scope is not yet approved.
+- [Assigned and scope approved 29 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157#issuecomment-8192351827) after #1057 closed. [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) merged 30 December; all 74 cases passed in all three environments.
 
 ## Assigned work
 
@@ -54,7 +54,8 @@ Snapshot: 2026-12-29 IST. Links point to the upstream project.
 | [#722](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/722) | Correctness bug | [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) | Merged |
 | [#831](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/831) | Schema regression tests | [PR #891](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/891) | Merged |
 | [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | CLI / manifest validation | [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951) | Merged |
-| [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) | Numerical convergence correctness | [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) | Open; CI green, awaiting review |
+| [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) | Numerical convergence correctness | [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) | Merged 29 December |
+| [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) | Windows test portability | [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) | Merged 30 December |
 
 #831 originated with a maintainer. It requested direct tests for 13 schema constraints plus unknown-field rejection, accepted boundaries and JSON round-trip. The schema and builder were to stay unchanged. [Assignment and acceptance criteria](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/831#issuecomment-8025063540).
 
@@ -78,6 +79,8 @@ These are public interactions, not claimed implementations. Status is a snapshot
 | [#904](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904) | Architecture/training config regression tests | Requested assignment with prior #831 experience and descriptive test IDs. [2026-12-25](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/904#issuecomment-8044019772) | closed; varun-aahil |
 | [#1018](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1018) | Recovery-arm validation | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1018#issuecomment-8101763032) | Assigned to JivheshDharankar; closed |
 | [#1020](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020) | Home path expansion | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020#issuecomment-8101754482) | Assigned to rohitrksingh1920; closed |
-| [#1022](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022) | Docker sandbox failure tests | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022#issuecomment-8101742554) | Assigned to rupamkgp; open |
+| [#1022](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022) | Docker sandbox failure tests | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022#issuecomment-8101742554) | Assigned to rupamkgp; closed |
+| [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) | Underfitting / convergence research design | [Patience-boundary observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) accepted into protocol | Open; measurement first, no assignment to me |
+| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, my separate small PR follows protocol |
 
 See [community discussions](DISCUSSIONS.md) for the design discussion and maintainer feedback. Follow the project's one-assigned-issue-at-a-time policy and avoid overlapping assigned work.
