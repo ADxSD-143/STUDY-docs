@@ -1,6 +1,6 @@
 # Pull requests
 
-All four submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main). Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
+All five submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main). Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
 
 ## [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) — Unrounded recall selection
 
@@ -60,10 +60,20 @@ Before the fix, the mixed list and script test failed because no exception was r
 
 ## [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) — Handle experiment loop gap rounding
 
-- **Linked issue:** [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) · **Opened:** 2026-12-29 00:57 IST · **Status:** Open; CI green, awaiting maintainer review.
+- **Linked issue:** [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) · **Opened:** 2026-12-29 00:57 IST · **Merged:** 2026-12-29 21:53 IST.
 - **Branch:** `fix/1057-gap-tolerance` · **Commit:** [`a98c82d`](https://github.com/ADxSD-143/DeepLense-AI-Scientist/commit/a98c82d283dffc614ce84aec446bbfc0db26b296).
 - **Implementation:** Shared inclusive gap predicate in `src/dlens/agents/_experiment_loop.py` with half the last stored decimal (`5e-5`) plus subtraction tolerance (`1e-9`). Stored training metrics, default threshold, messages, collapse and regression vetoes unchanged.
 - **Tests:** Seven cases in `tests/test_experiment_loop.py`: equality in both directions, rounded accuracy, one image above threshold, chance-level validation, and two zero-threshold cases.
 - **Local:** 217 focused tests passed; Ruff and diff checks passed. Full Windows suite: 5,133 passed, 5 failed, 36 skipped, 3 xfailed, 120 subtests passed. Five failures were independently reproduced on clean upstream with the WSL launcher and tracked in [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157).
 - **CI:** [5,143 passed, 0 failed, 34 skipped; lint and install passed](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156#issuecomment-8161863988).
-- **Review:** No merge or maintainer approval of this PR claimed yet.
+- **Independent maintainer verification:** [Merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156#issuecomment-8192084562) — all near-boundary correct-count pairs at n=1,800 stop exactly as intended; no recorded published decision changes; tests catch removing or enlarging tolerance or dropping abs; compatible with #1100. **Merge commit:** [`382a68e`](https://github.com/ML4SCI/DeepLense-AI-Scientist/commit/382a68eb59de28a3f87366a8def5211f1c60ffc6).
+
+## [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) — Windows WSL Bash Slurm setup tests
+
+- **Linked issue:** [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) · **Opened:** 2026-12-30 03:19 IST · **Merged:** 2026-12-30 19:58 IST.
+- **Branch:** `fix/1157-slurm-windows-bash` · **Commit:** `c602ed5` · **Base:** `8e15fe2`.
+- **Implementation:** Test-only change in `tests/test_slurm.py`: execute temporary LF `job.sh` rather than inline `bash -c`, and force LF in activation fixture; preserve assertions and production renderer.
+- **Local:** 74/74 Slurm tests passed under WSL Bash, Git Bash and native Linux Bash (separate equivalent Linux checkout). Full suite: 5,463 passed, 36 skipped, 3 xfailed, 120 subtests passed, 11 warnings. Ruff and diff checks passed.
+- **CI:** [5,461 passed, zero failed, 41 skipped](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233#issuecomment-8201112488); install and lint passed.
+- **Independent maintainer verification:** [Merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233#issuecomment-8224016799): 74 passed normal Bash and launcher stand-in; five failures on unfixed main; removing each production failure exit caused two or three tests to fail, respectively. Scope and cross-platform verification praised.
+- **Merge commit:** [`bc18ab7`](https://github.com/ML4SCI/DeepLense-AI-Scientist/commit/bc18ab7188da04e878d7f25099b8a7c076990c17).
