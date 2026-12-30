@@ -3,7 +3,7 @@
 **Contributor:** [ADxSD-143](https://github.com/ADxSD-143)  
 **Organization:** [ML4SCI](https://github.com/ML4SCI)  
 **Project:** [DeepLense-AI-Scientist](https://github.com/ML4SCI/DeepLense-AI-Scientist)  
-**Preparation:** GSoC 2027 · **Record updated:** 29 December 2026 (IST)
+**Preparation:** GSoC 2027 · **Record updated:** 30 December 2026 (IST)
 
 This portfolio records contributions, technical learning and public collaboration with the project. The objective is to understand scientific software deeply, make reproducible improvements, and develop a proposal aligned with the community's priorities.
 
@@ -12,14 +12,14 @@ This portfolio records contributions, technical learning and public collaboratio
 | Metric | Count |
 | --- | ---: |
 | Issues reported | 5 |
-| Reported issues closed | 3 |
-| Pull requests opened | 4 |
-| Pull requests merged | 3 |
-| Pull requests awaiting review | 1 |
-| Maintainer-assigned issues worked on | 4 |
-| Technical design / research discussions contributed to | 2 |
+| Reported issues closed | 5 |
+| Pull requests opened | 5 |
+| Pull requests merged | 5 |
+| Pull requests awaiting review | 0 |
+| Maintainer-assigned issues worked on | 5 |
+| Technical design / research discussions contributed to | 3 |
 
-Three PRs are merged and [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) for [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) is open with CI green. [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) is a separately reported Windows test-portability issue awaiting assignment. Aatmaj [confirmed my M6 forwarding-test responsibility](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8101598350), pending milestone prerequisites, and [supported the checkpoint-error-overlap diagnostic](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804). [#736](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/736) was implemented by another contributor and is not counted as a personal PR.
+All five personal PRs are merged, and all five self-reported issues are closed. [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) merged 29 December and [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) merged 30 December. [#736](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/736) was implemented by another contributor and is not counted as a personal PR. M6 forwarding remains reserved pending prerequisites; #783's separate overlap diagnostic has agreed scope but still needs a short implementation protocol. #1164 is a design discussion, not an assignment.
 
 ## Journal and indexes
 
@@ -41,9 +41,11 @@ Three PRs are merged and [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scien
 - Saliency bug discovery, assignment and PR: [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) → [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951) (opened 25 December, merged 26 December).
 - Evidence-based design input for planner evaluation: [#751](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751), milestone 6. On 26 December the maintainer [accepted the timing-wrapper test](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8084266996) and a fellow contributor [proposed splitting offline validation and GPU runs](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/751#issuecomment-8094217858). On 27 December Aatmaj explicitly reserved my forwarding test for the first M6 PR; implementation is still gated.
 
-- Fourth assigned contribution: [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) → [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156), reported 27 December, assigned 28 December, submitted 29 December; CI passed.
-- Research diagnostic: [#958](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804) → #783, sample-level error overlap across independently trained checkpoints; exploratory, not assigned.
-- Follow-up portability report: [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157), opened 29 December; awaiting assignment.
+- Fourth assigned contribution: [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) → [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156), reported 27 December, assigned 28 December, submitted and merged 29 December; CI and independent verification passed.
+- Research diagnostic: [#958](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958#issuecomment-8137353804) → #783, sample-level error overlap across independently trained checkpoints; standalone exploratory analysis agreed; no code or results yet.
+- Follow-up portability report: [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157), opened and assigned 29 December; [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) merged 30 December.
+
+- Stopping-policy design: [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8192486994), proposed patience-reset counts accepted 29 December; measurement-first protocol, no implementation assignment.
 
 ## Maintenance
 
