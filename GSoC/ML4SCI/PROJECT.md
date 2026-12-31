@@ -25,6 +25,8 @@ Model I checkpoint diagnostics: [PR #958](https://github.com/ML4SCI/DeepLense-AI
 
 On 29 December [Aatmaj approved a standalone 45-pair overlap script](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580), with tests for image alignment and per-class chance overlap. The [30 December primary protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224298660) identifies ThatKJ as owner of the BatchNorm study; my separate diagnostic is a small PR after protocol confirmation. #958 supplies the frozen ORIG baseline.
 
+On 30 December the [separate analysis protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894) specified all 45 ORIG pairs, class-equal excess overlap and the matched-seed minus different-seed cross-set contrast. The [artifact confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8227822962) ties the diagnostic to schema-v2 RE-BN-primary prediction outputs, to be released with the run. This enables before/after error recovery analysis without changing model weights or recipe selection. Standalone implementation and offline tests remain pending.
+
 The convergence design discussion [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) distinguishes numerical correctness (#1057, resolved) from a scientific choice of stopping policy. The proposed patience-restoration counts were accepted; evidence comes from predeclared offline replay of rules on shared trajectories before changing defaults.
 
 Useful reading for continuing research:
