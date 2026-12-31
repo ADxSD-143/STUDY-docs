@@ -64,6 +64,12 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - Patience counters with a minimum improvement threshold can conceal cumulative gains; evaluate stopping policies on identical saved training trajectories, not separate noisy runs (#1164).
 - For a research diagnostic, agree the sample alignment, pair groups, chance baseline and comparison statistic before computing results; exploratory evidence must not select the primary recipe (#783).
 
+## Research protocol lessons — 30 December
+
+- Compare matched seeds against different seeds **within the same cross-set comparison** to reduce confounding by run-set differences; retain within-set pairs as context rather than mixing them into the headline contrast.
+- For fixed class size N, expected intersection under independent marginal errors is n1*n2/N. Equal-class excess overlap expressed in percentage points makes the score interpretable across groups; many pairs share checkpoints, so interpret the contrast descriptively.
+- Predeclare the statistic and validate exact sample alignment before any computation. Artifact format coordination enables downstream analysis without retraining or changing the primary study. See [#783 protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894) and [artifact confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8227822962).
+
 ## Collaboration
 
 Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.
