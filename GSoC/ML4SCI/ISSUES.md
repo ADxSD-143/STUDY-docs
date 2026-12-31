@@ -1,6 +1,6 @@
 # Issue register
 
-Snapshot: 2026-12-30 IST. Links point to the upstream project.
+Snapshot: 2026-12-31 IST. Links point to the upstream project.
 
 ## Reports I opened
 
@@ -81,6 +81,6 @@ These are public interactions, not claimed implementations. Status is a snapshot
 | [#1020](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020) | Home path expansion | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020#issuecomment-8101754482) | Assigned to rohitrksingh1920; closed |
 | [#1022](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022) | Docker sandbox failure tests | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022#issuecomment-8101742554) | Assigned to rupamkgp; closed |
 | [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) | Underfitting / convergence research design | [Patience-boundary observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) accepted into protocol | Open; measurement first, no assignment to me |
-| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, my separate small PR follows protocol |
+| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, [my separate analysis protocol posted](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894); artifact support confirmed, implementation pending |
 
 See [community discussions](DISCUSSIONS.md) for the design discussion and maintainer feedback. Follow the project's one-assigned-issue-at-a-time policy and avoid overlapping assigned work.
