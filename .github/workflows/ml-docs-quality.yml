@@ -3,11 +3,11 @@ name: ML Docs Quality Check
 on:
   push:
     paths:
-      - "ML notes doc/**/*.md"
+      - "Machine Learning/**/*.md"
       - ".github/workflows/ml-docs-quality.yml"
   pull_request:
     paths:
-      - "ML notes doc/**/*.md"
+      - "Machine Learning/**/*.md"
       - ".github/workflows/ml-docs-quality.yml"
   schedule:
     # Daily at 07:00 UTC (12:30 PM IST).
@@ -32,5 +32,5 @@ jobs:
       - name: Check links in ML documentation
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress "./ML notes doc/**/*.md"
+          args: --verbose --no-progress "./Machine Learning/**/*.md"
           fail: true
