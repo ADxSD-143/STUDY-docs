@@ -47,6 +47,9 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 - [Aatmaj's scope](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580): use 45 pairs (20 within-set, 20 cross-set different-seed, 5 matched-seed), per-class chance intersection, identical ordered image checks and predeclared comparison statistic; separate small PR using Refs #783 after #1157; report alongside primary results without choosing a recipe.
 - [30 December protocol confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224111643) and [ThatKJ's final protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224298660): #731 complete; ThatKJ owns primary BatchNorm study, overlap remains separate and contributes to the same results page. No completed overlap analysis or code claimed.
 
+- [My pre-analysis protocol, 30 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894): declared the 45-pair groups, equal-class mean excess overlap in percentage points, and matched-seed minus different-seed cross-set contrast before computing it. Check unique ordered image identities, labels and class ordering; treat shared-checkpoint dependence descriptively; proposed offline tests and requested matching RE-BN-primary predictions.
+- [ThatKJ's response, 30 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8227822962): agreed and confirmed wiring schema-v2 predictions for each recalibrated seed, to share alongside the run. No recalibrated files or results claimed published yet.
+
 ## Underfitting and stopping-rule design — #1164
 
 - [My observation, 29 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110): 0.700 → 0.703 → 0.706 illustrates cumulative improvement crossing min_val_delta only in the later round. Count hypothetical one-round stops and how many later reset patience.
@@ -111,6 +114,7 @@ Each row links an actual comment by ADxSD-143. Offers do not imply assignment.
 | 2026-12-29 | [#1164 observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) | Proposed measuring premature stops and later patience resets. |
 | 2026-12-29 | [#1157 reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157#issuecomment-8192824162) | Accepted scope and planned three-environment tests. |
 | 2026-12-29 | [#1164 follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8194166111) | Thanked mentor and reporter; emphasized evidence before changes. |
+| 2026-12-30 | [#783 pre-analysis protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894) | Declared comparison statistic, alignment checks, and requested recalibrated predictions. |
 
 ## Communication practices
 
