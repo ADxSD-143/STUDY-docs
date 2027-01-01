@@ -14,6 +14,7 @@ The project combines AI-assisted scientific workflows with strong gravitational 
 | Experiment convergence | `src/dlens/agents/_experiment_loop.py`, `src/dlens/tools/_torch_backends.py`, `tests/test_experiment_loop.py` | [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057), [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) |
 | Slurm test portability | `tests/test_slurm.py`; subprocess Bash launcher and shell fixture line endings | [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) |
 | Checkpoint diagnostics | Model I validation-probability artifacts; per-class and per-sample error overlap | [PR #958](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/958), [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) exploratory |
+| Model I robustness | #731 Phase 4 confusion counts, holdout manifest, host-mass perturbations and per-seed predictions | [#1321](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321) exploratory research design |
 
 ## Roadmap notes
 
@@ -28,6 +29,8 @@ On 29 December [Aatmaj approved a standalone 45-pair overlap script](https://git
 On 30 December the [separate analysis protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894) specified all 45 ORIG pairs, class-equal excess overlap and the matched-seed minus different-seed cross-set contrast. The [artifact confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8227822962) ties the diagnostic to schema-v2 RE-BN-primary prediction outputs, to be released with the run. This enables before/after error recovery analysis without changing model weights or recipe selection. Standalone implementation and offline tests remain pending.
 
 The convergence design discussion [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) distinguishes numerical correctness (#1057, resolved) from a scientific choice of stopping policy. The proposed patience-restoration counts were accepted; evidence comes from predeclared offline replay of rules on shared trajectories before changing defaults.
+
+The 31 December [cross-architecture robustness proposal #1321](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321) extends the shared-error diagnostic to transformed host-mass images from Phase 4. The mentor verified the common-factor subset on 1 January, accepted its use for primary comparison, and kept the study design-only until its turn opens. #783 implementation was explicitly approved first; ThatKJ's [primary BatchNorm study PR #1351](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1351) is separate from my overlap script. #494 measured results merged (#1242), but features/studies still open sequentially.
 
 Useful reading for continuing research:
 
