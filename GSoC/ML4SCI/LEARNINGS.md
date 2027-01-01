@@ -70,6 +70,13 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - For fixed class size N, expected intersection under independent marginal errors is n1*n2/N. Equal-class excess overlap expressed in percentage points makes the score interpretable across groups; many pairs share checkpoints, so interpret the contrast descriptively.
 - Predeclare the statistic and validate exact sample alignment before any computation. Artifact format coordination enables downstream analysis without retraining or changing the primary study. See [#783 protocol](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894) and [artifact confirmation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8227822962).
 
+## Research design lessons — 31 December / 1 January
+
+- Aggregate confusion matrices establish marginal miss rates, not sample-level joint failure. Compare identical image identities under the same condition; validate campaign/checkpoint provenance before estimating overlap.
+- Matching on a physical factor can be impossible by quantile thirds when many values tie. Use the verified common-factor subset, preserve exposure blocks and report excluded groups separately; do not infer causality from adjusted association.
+- With marginal miss probabilities p and q, feasible joint overlap is between max(0,p+q-1) and min(p,q). Report bounds and choose interpretation precision independently of observed overlap. A marginal paired McNemar test answers a different question than whether misses co-occur.
+- Whole-group bootstrap and whole within-architecture seed-vector permutations can preserve dependence; the latter is a proposed null model awaiting approval. See [#1321 feedback](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263275567).
+
 ## Collaboration
 
 Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.
