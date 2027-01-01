@@ -1,6 +1,6 @@
 # Issue register
 
-Snapshot: 2026-12-31 IST. Links point to the upstream project.
+Snapshot: 2027-01-01 IST. Links point to the upstream project.
 
 ## Reports I opened
 
@@ -11,6 +11,7 @@ Snapshot: 2026-12-31 IST. Links point to the upstream project.
 | [#914](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/914) | An unknown saliency condition is silently dropped when another requested name is valid. | Closed; implemented in [PR #951](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/951), merged 26 December. |
 | [#1057](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1057) | Experiment loop misclassifies the inclusive 6% gap boundary due to rounding and floating-point subtraction. | Closed 29 December; [PR #1156](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1156) merged. |
 | [#1157](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157) | Five Slurm test failures when Windows selects the WSL Bash launcher. | Closed 30 December; assigned 29 December and fixed in [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233). |
+| [#1321](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321) | Cross-architecture shared substructure detection misses at `mass_095` | Open; design-only, first claim when study opens if free; #783 first. |
 
 ### #722 — Weakest-class recall
 
@@ -47,6 +48,13 @@ Snapshot: 2026-12-31 IST. Links point to the upstream project.
 - Temporary test-only change: 74/74 Slurm tests passed under the WSL launcher; Linux Bash also passed 74/74 before and after. No production renderer change or cluster failure claimed.
 - [Assigned and scope approved 29 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1157#issuecomment-8192351827) after #1057 closed. [PR #1233](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233) merged 30 December; all 74 cases passed in all three environments.
 
+### #1321 — Cross-architecture robustness diagnostic
+
+- Opened 31 December based on published #731 Phase 4 counts: holdout axion nominal misses 0/500 for each model, at mass_095 410/500 C4 and 308/500 ResNet. Full-sample chance overlap 50.51%, not actual shared misses or matched-subset baseline.
+- Revised to identical-image comparison, host-mass factor/exposure matching, whole-group resampling and provenance checks. [ThatKJ confirmed retained predictions](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8259677669) for seven arms; release with SHA256SUMS proposed, not yet verified.
+- [1 January mentor response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263275567) reproduced counts and verified 85/100 holdout axion groups at full-precision common factor 0.94060664. Primary subset accepted; all 100 sensitivity, remaining 15 physically distinct; estimate interpretation band under independence before observed overlap, show feasible range, mass_0975 descriptive.
+- [My follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263582278) proposed within-exposure-block permutations of whole five-seed vectors, retaining seed dependence and marginals, plus block-weighted overlap bounds. Await mentor feedback; study is not assigned, first claim when it opens if free, after #783.
+
 ## Assigned work
 
 | Issue | Type | PR | Status |
@@ -65,7 +73,7 @@ These are public interactions, not claimed implementations. Status is a snapshot
 
 | Issue | Area | My interaction | Status / owner |
 | --- | --- | --- | --- |
-| [#427](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/427) | Model II/III simulation noise and flux | Offered to investigate after upstream clarification. [2026-12-17](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/427#issuecomment-7786006115) | open; no assignee listed |
+| [#427](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/427) | Model II/III simulation noise and flux | Offered to investigate after upstream clarification. [2026-12-17](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/427#issuecomment-7786006115) | open; WadekarPrashant (documentation-only scope confirmed 1 January) |
 | [#457](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/457) | Slurm shell-script safety | Expressed interest in secure validation and regression testing; respected reservation. [2026-12-17](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/457#issuecomment-7785884397) | closed; no assignee listed |
 | [#644](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/644) | Dataset shape / empty arrays | Reviewed ed6a937; offered remaining loader validation and tests. [2026-12-20](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/644#issuecomment-7889961998) | closed; shlokgour |
 | [#645](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/645) | Centroid training provenance | Suggested reporting one actual epoch while retaining requested epochs. [2026-12-20](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/645#issuecomment-7889742862) | open; Ipshita-2008 |
@@ -81,6 +89,9 @@ These are public interactions, not claimed implementations. Status is a snapshot
 | [#1020](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020) | Home path expansion | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020#issuecomment-8101754482) | Assigned to rohitrksingh1920; closed |
 | [#1022](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022) | Docker sandbox failure tests | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022#issuecomment-8101742554) | Assigned to rupamkgp; closed |
 | [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) | Underfitting / convergence research design | [Patience-boundary observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) accepted into protocol | Open; measurement first, no assignment to me |
-| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, [my separate analysis protocol posted](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894); artifact support confirmed, implementation pending |
+| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, [my separate analysis protocol posted](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894); artifact support confirmed; mentor approved my small separate PR on 1 January, no PR yet |
+| [#1336](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336) | Planner CLI regression tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336#issuecomment-8263226355) | Open; assignment not confirmed |
+| [#1337](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337) | Model I CLI help coverage | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337#issuecomment-8263241214) | Open; assignment not confirmed |
+| [#1338](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338) | Reused Model I checkpoint validation tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338#issuecomment-8263235679) | Open; assignment not confirmed |
 
 See [community discussions](DISCUSSIONS.md) for the design discussion and maintainer feedback. Follow the project's one-assigned-issue-at-a-time policy and avoid overlapping assigned work.
