@@ -1,6 +1,6 @@
 # Pull requests
 
-All five submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main) and were merged by 30 December 2026 (IST). No personal PR awaiting review as of 31 December. Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
+All five submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main) and were merged by 30 December 2026 (IST). No personal PR awaiting review as of 1 January 2027. #783 standalone diagnostic approved; no personal PR submitted yet. Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
 
 ## [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) — Unrounded recall selection
 
