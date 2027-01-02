@@ -77,6 +77,13 @@ When review or formatting requires it, run targeted Ruff whitespace rules on cha
 - With marginal miss probabilities p and q, feasible joint overlap is between max(0,p+q-1) and min(p,q). Report bounds and choose interpretation precision independently of observed overlap. A marginal paired McNemar test answers a different question than whether misses co-occur.
 - Whole-group bootstrap and whole within-architecture seed-vector permutations can preserve dependence; the latter is a proposed null model awaiting approval. See [#1321 feedback](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263275567).
 
+## January overlap implementation and review
+
+- Reuse artifact validators but enforce experiment-specific identity and class/seed/checkpoint mappings; use independent exact arithmetic to cross-check every pair. Preserve saved tie decisions and reject duplicate inputs.
+- Equal aggregate accuracy does not imply common errors; chance adjustment changes ranking (seed-1 no_sub has most shared errors but axion highest excess). Pair dependence and differing marginal rates limit interpretation. [#1388](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388).
+- Exclusive creation prevents overwrites but failed writes can leave truncated files. Test retry, disk-full, interruption, close/cleanup failure and existing-file integrity. Disclose concurrent replacement risks instead of silently promising atomicity.
+- Analytic permutation SD can replace simulation for the block-weighted null when whole seed vectors are exchangeable within blocks; set the interpretation band on the null width before examining actual overlap. [#1321 mentor explanation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8290828724).
+
 ## Collaboration
 
 Check assignment status, avoid duplicate work, communicate concrete evidence, and document follow-up changes. Self-reported issues can be fixed by another contributor; the report itself still has value. Follow the maintainer's one-assigned-issue-at-a-time rule.
