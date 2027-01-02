@@ -54,6 +54,8 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 - [1 January approval](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8263273087): Aatmaj explicitly approved the 45-pair protocol and small separate PR with Refs #783. For ThatKJ's primary study, replay must retain momentum 0.1 and saved averages, in original batch order, while RE-BN-primary uses reset and cumulative averaging.
 - [My reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8263661346): report each of the five matched-seed pair scores alongside the mean, then add per-checkpoint recovery/regression when recalibrated predictions become available. Primary study PR [#1351](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1351) belongs to ThatKJ, not me.
 
+- [1 January PR #1388](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388): ORIG diagnostic implemented and result published with +3.3213 pp predeclared contrast; [replied on #1351](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1351#issuecomment-8284017420) about recovery of 1,016 seed-1 shared errors.
+
 ## Cross-architecture detection-failure overlap — #1321
 
 - [Research issue opened 31 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321): same-image cross-architecture errors under host-mass reduction, common factor/exposure strata and conditional whole-group bootstrap; feasibility and reproducibility before analysis.
@@ -61,6 +63,8 @@ Suggested reporting per-class recall changes as secondary descriptive evidence a
 - [ThatKJ confirmed retained per-seed predictions](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8259677669) on 31 December and offered checksummed release.
 - [1 January maintainer response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263275567): independently verified table, accepted common-factor subset, explained physical differences in the remaining 15, requested data-driven interpretation band and achievable overlap bounds. McNemar compares marginal miss rates rather than joint errors. Design-only, nobody assigned; first claim when opened if free, #783 first.
 - [My response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263582278): accepted subset and sensitivity, proposed whole-five-seed vector permutation within exposure blocks to estimate null width before inspecting overlap, requested feedback. This is a proposal, not an accepted final null model.
+
+- [2 January mentor response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8290828724): approved whole-vector permutation logic, derived exact SD and recommended band max(2 pp, 3.2 × SD), omit inside-band conclusion if too wide. [My reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8291034483) accepted formula and confirmed #1388 submitted first.
 
 ## Underfitting and stopping-rule design — #1164
 
@@ -133,6 +137,11 @@ Each row links an actual comment by ADxSD-143. Offers do not imply assignment.
 | 2027-01-01 | [#1321 response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263582278) | Accepted mentor refinements and proposed null-width permutation. |
 | 2027-01-01 | [#783 approval response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8263661346) | Confirmed individual matched-pair scores and separate PR. |
 | 2027-01-01 | [#427 response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/427#issuecomment-8263661953) | Acknowledged docs-only resolution and assignment to WadekarPrashant. |
+| 2027-01-01 | [#1351 discussion](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1351#issuecomment-8284017420) | Proposed checking recovery of seed-1 shared errors after recalibration. |
+| 2027-01-02 | [#1388 review reply](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388#issuecomment-8289289524) | Reproduced partial-write issue and proposed regression tests. |
+| 2027-01-02 | [#1388 mentor question](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388#issuecomment-8290282181) | Disclosed concurrent replacement edge case; asked for scope guidance. |
+| 2027-01-02 | [#1321 acknowledgment](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8291034483) | Accepted analytical null-width formula; waiting for study to open. |
+| 2027-01-02 | [#1403](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1403#issuecomment-8290878724), [#1404](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1404#issuecomment-8290889840), [#1405](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1405#issuecomment-8290885832) | Requested assignment; none confirmed. |
 
 ## Communication practices
 
