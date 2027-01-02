@@ -1,6 +1,6 @@
 # Issue register
 
-Snapshot: 2027-01-01 IST. Links point to the upstream project.
+Snapshot: 2027-01-02 IST. Links point to the upstream project.
 
 ## Reports I opened
 
@@ -55,6 +55,8 @@ Snapshot: 2027-01-01 IST. Links point to the upstream project.
 - [1 January mentor response](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263275567) reproduced counts and verified 85/100 holdout axion groups at full-precision common factor 0.94060664. Primary subset accepted; all 100 sensitivity, remaining 15 physically distinct; estimate interpretation band under independence before observed overlap, show feasible range, mass_0975 descriptive.
 - [My follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8263582278) proposed within-exposure-block permutations of whole five-seed vectors, retaining seed dependence and marginals, plus block-weighted overlap bounds. Await mentor feedback; study is not assigned, first claim when it opens if free, after #783.
 
+- [2 January follow-up](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8290828724): Aatmaj accepted the whole-vector null, gave the exact block-weighted permutation SD formula and interpretation band max(2 pp, 3.2 × SD). [Acknowledged](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8291034483); design remains gated, #783 first.
+
 ## Assigned work
 
 | Issue | Type | PR | Status |
@@ -89,9 +91,12 @@ These are public interactions, not claimed implementations. Status is a snapshot
 | [#1020](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020) | Home path expansion | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1020#issuecomment-8101754482) | Assigned to rohitrksingh1920; closed |
 | [#1022](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022) | Docker sandbox failure tests | [Requested assignment 27 December](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1022#issuecomment-8101742554) | Assigned to rupamkgp; closed |
 | [#1164](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164) | Underfitting / convergence research design | [Patience-boundary observation](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1164#issuecomment-8190515110) accepted into protocol | Open; measurement first, no assignment to me |
-| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, [my separate analysis protocol posted](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894); artifact support confirmed; mentor approved my small separate PR on 1 January, no PR yet |
-| [#1336](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336) | Planner CLI regression tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336#issuecomment-8263226355) | Open; assignment not confirmed |
-| [#1337](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337) | Model I CLI help coverage | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337#issuecomment-8263241214) | Open; assignment not confirmed |
-| [#1338](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338) | Reused Model I checkpoint validation tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338#issuecomment-8263235679) | Open; assignment not confirmed |
+| [#783](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783) | BatchNorm and checkpoint diagnostics | [Standalone overlap script confirmed](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8192484580) | Open; ThatKJ owns primary study, [my separate analysis protocol posted](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/783#issuecomment-8224701894); artifact support confirmed; mentor approved small separate PR; [#1388](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388) submitted 1 January, CI green, awaiting review |
+| [#1336](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336) | Planner CLI regression tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1336#issuecomment-8263226355) | Closed; assigned Gotham-Guardian-dev |
+| [#1337](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337) | Model I CLI help coverage | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1337#issuecomment-8263241214) | Open; assigned zaenae |
+| [#1338](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338) | Reused Model I checkpoint validation tests | [Requested assignment 1 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1338#issuecomment-8263235679) | Open; assigned rupamkgp |
+| [#1403](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1403) | AI scientist and multi-seed settings tests | [Requested 2 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1403#issuecomment-8290878724) | Open; no assignment confirmed |
+| [#1404](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1404) | Search/planner CLI help flags | [Requested 2 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1404#issuecomment-8290889840) | Open; no assignment confirmed |
+| [#1405](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1405) | Two-stage evaluation regression tests | [Requested 2 January](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1405#issuecomment-8290885832) | Open; no assignment confirmed |
 
 See [community discussions](DISCUSSIONS.md) for the design discussion and maintainer feedback. Follow the project's one-assigned-issue-at-a-time policy and avoid overlapping assigned work.
