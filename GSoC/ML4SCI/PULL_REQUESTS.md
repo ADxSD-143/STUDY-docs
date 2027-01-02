@@ -1,6 +1,6 @@
 # Pull requests
 
-All five submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main) and were merged by 30 December 2026 (IST). No personal PR awaiting review as of 1 January 2027. #783 standalone diagnostic approved; no personal PR submitted yet. Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
+Six submissions target [upstream main](https://github.com/ML4SCI/DeepLense-AI-Scientist/tree/main); five merged and one awaiting review as of 2 January 2027 (IST). Local results below are from the contribution workflow; CI and maintainer checks are independent evidence.
 
 ## [PR #778](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/778) — Unrounded recall selection
 
@@ -77,3 +77,13 @@ Before the fix, the mixed list and script test failed because no exception was r
 - **CI:** [5,461 passed, zero failed, 41 skipped](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233#issuecomment-8201112488); install and lint passed.
 - **Independent maintainer verification:** [Merge review](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1233#issuecomment-8224016799): 74 passed normal Bash and launcher stand-in; five failures on unfixed main; removing each production failure exit caused two or three tests to fail, respectively. Scope and cross-platform verification praised.
 - **Merge commit:** [`bc18ab7`](https://github.com/ML4SCI/DeepLense-AI-Scientist/commit/bc18ab7188da04e878d7f25099b8a7c076990c17).
+
+## [PR #1388](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388) — Offline checkpoint error-overlap diagnostic
+
+- **Related research:** #783 (`Refs #783`, not Fixes) · **Opened:** 2027-01-01 20:31 IST · **Status:** Open, CI green, awaiting review.
+- **Branch:** `feat/783-error-overlap` · Initial commit `57a0670`, review fix `160c93a` (2 January IST).
+- **Scope:** `scripts/analyze_error_overlap.py` and `tests/test_error_overlap.py` only. Standalone offline CLI on 10 published prediction artifacts; 45 pairs, 3 classes, per-class observed/expected intersection and equal-class mean excess; JSON report. Exact cohort/order/labels, seed/checkpoint mapping, duplicate paths and ties validated; existing results never overwritten.
+- **Results:** Across-set same-seed mean 8.2447 pp, different-seed mean 4.9233 pp; predeclared contrast +3.3213 pp. Five matched-seed scores 8.1878, 10.3538, 4.3810, 8.4569, 9.8439 pp. Seed 1 shared 1,016 errors (657 no_sub, 84 cdm, 275 axion). Descriptive; shared checkpoints and five seeds constrain inference.
+- **Validation:** Checked ten artifact SHA-256 hashes, independently reproduced 45 scores with filename sets and exact rational arithmetic, tested malformed inputs, seed assignment, pair uniqueness and class-specific baseline. **2 January:** 23 targeted offline tests passed; Ruff passed; [CI on 160c93a](https://github.com/ML4SCI/DeepLense-AI-Scientist/actions/runs/53195067011) 6,052 passed, 0 failed, 41 skipped.
+- **Review follow-up, 2 January:** [WiseShrestha reproduced partial write](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388#pullrequestreview-6585308920); updated cleanup/retry handling with regression tests for interruptions, close and cleanup errors; existing reports protected. [Asked Aatmaj about concurrent file replacement risk](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388#issuecomment-8290282181); best-effort cleanup still has that edge case. [SukritiChauhan verified targeted tests and hand-worked score](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388#issuecomment-8312020655), suggested optional feasible excess bounds; no real-artifact run by reviewer claimed.
+- **Follow-up:** ORIG baseline only; recalibrated prediction recovery/regression analysis to be coordinated separately, no merge or completed follow-up claimed.
