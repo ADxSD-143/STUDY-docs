@@ -32,6 +32,8 @@ The convergence design discussion [#1164](https://github.com/ML4SCI/DeepLense-AI
 
 The 31 December [cross-architecture robustness proposal #1321](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321) extends the shared-error diagnostic to transformed host-mass images from Phase 4. The mentor verified the common-factor subset on 1 January, accepted its use for primary comparison, and kept the study design-only until its turn opens. #783 implementation was explicitly approved first; ThatKJ's [primary BatchNorm study PR #1351](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1351) is separate from my overlap script. #494 measured results merged (#1242), but features/studies still open sequentially.
 
+On 1 January, [PR #1388](https://github.com/ML4SCI/DeepLense-AI-Scientist/pull/1388) implemented the separate offline ORIG checkpoint overlap diagnostic in `scripts/analyze_error_overlap.py` and `tests/test_error_overlap.py`, reporting +3.3213 pp for the predeclared matched-seed contrast. Pending review; #1351's recalibrated predictions support a future before/after diagnostic, not a completed follow-up. On 2 January [mentor supplied the analytical null-width formula for #1321](https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1321#issuecomment-8290828724), while keeping that study design-only.
+
 Useful reading for continuing research:
 
 - [Experiment planner documentation](https://github.com/ML4SCI/DeepLense-AI-Scientist/blob/main/docs/EXPERIMENT_PLANNER.md)
